@@ -5,6 +5,7 @@
 //  Created by Christian Rivera on 26/3/26.
 //
 
+import Foundation
 import Moya
 
 extension MoyaProvider {
@@ -18,6 +19,10 @@ extension MoyaProvider {
         let loggerPlugin: PluginType = NetworkLoggerPlugin(configuration: .init(logOptions: .verbose))
         let plugins: [PluginType] = [loggerPlugin] // Add authentication, retry, or caching plugins here if needed.
 
-        return MoyaProvider<MultiTarget>(session: networkingSession, plugins: plugins)
+        return MoyaProvider<MultiTarget>(
+            callbackQueue: DispatchQueue.global(qos: .userInitiated),
+            session: networkingSession,
+            plugins: plugins
+        )
     }
 }
