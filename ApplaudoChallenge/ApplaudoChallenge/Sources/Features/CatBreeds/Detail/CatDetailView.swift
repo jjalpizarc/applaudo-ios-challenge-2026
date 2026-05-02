@@ -2,7 +2,6 @@ import NetworkLayer
 import SwiftUI
 
 struct CatDetailView: View {
-
     let breed: CatBreed
 
     var body: some View {

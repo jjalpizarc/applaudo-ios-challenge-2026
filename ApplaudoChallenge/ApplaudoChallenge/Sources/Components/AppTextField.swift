@@ -8,28 +8,25 @@ struct AppTextField: View {
     var errorMessage: String?
     var keyboardType: UIKeyboardType = .default
     var icon: String?
+    var axis: Axis = .horizontal
+    var lineLimit: ClosedRange<Int>?
 
     private var hasError: Bool { errorMessage != nil }
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
-            // Label
             Text(label)
                 .font(AppTheme.Fonts.caption)
                 .foregroundColor(AppTheme.Colors.textSecondary)
 
-            // Text Field
-            HStack(spacing: AppTheme.Spacing.sm) {
+            HStack(alignment: axis == .vertical ? .top : .center, spacing: AppTheme.Spacing.sm) {
                 if let icon {
                     Image(systemName: icon)
                         .foregroundColor(hasError ? AppTheme.Colors.error : AppTheme.Colors.textSecondary)
                         .frame(width: 20)
                 }
 
-                TextField(placeholder, text: $text)
-                    .keyboardType(keyboardType)
-                    .font(AppTheme.Fonts.body)
-                    .foregroundColor(AppTheme.Colors.textPrimary)
+                inputField
             }
             .padding(AppTheme.Spacing.md)
             .background(AppTheme.Colors.surface)
@@ -39,7 +36,6 @@ struct AppTextField: View {
                     .stroke(hasError ? AppTheme.Colors.error : AppTheme.Colors.border, lineWidth: 1)
             )
 
-            // Error Message
             if let errorMessage {
                 HStack(spacing: AppTheme.Spacing.xs) {
                     Image(systemName: "exclamationmark.circle")
@@ -49,6 +45,21 @@ struct AppTextField: View {
                 }
                 .foregroundColor(AppTheme.Colors.error)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var inputField: some View {
+        let field = TextField(placeholder, text: $text, axis: axis)
+            .keyboardType(keyboardType)
+            .font(AppTheme.Fonts.body)
+            .foregroundColor(AppTheme.Colors.textPrimary)
+
+        if let lineLimit {
+            field
+                .lineLimit(lineLimit)
+        } else {
+            field
         }
     }
 }

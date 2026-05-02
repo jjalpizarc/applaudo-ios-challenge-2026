@@ -2,7 +2,6 @@ import NetworkLayer
 import SwiftUI
 
 struct CatsListView: View {
-
     @StateObject private var viewModel: CatsListViewModel
 
     init(viewModel: @autoclosure @escaping () -> CatsListViewModel) {
@@ -11,7 +10,7 @@ struct CatsListView: View {
 
     var body: some View {
         content
-            .navigationTitle("Cats")
+            .navigationTitle("Cat Breeds")
             .navigationDestination(for: CatBreed.self) { breed in
                 CatDetailView(breed: breed)
             }

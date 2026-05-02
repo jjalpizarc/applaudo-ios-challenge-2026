@@ -5,24 +5,20 @@ public struct ContentView: View {
 
     public var body: some View {
         TabView {
-            // MARK: - Tab 1: Cat List
+            // MARK: - Tab 1: Cat Breeds
             NavigationStack {
                 CatsFactory.makeListView()
             }
             .tabItem {
-                Label("Cats", systemImage: "cat")
+                Label("Cat Breeds", systemImage: "cat")
             }
 
-            // MARK: - Tab 2: Add Cat
-            // TODO: Replace placeholder with your AddCatStepperView
+            // MARK: - Tab 2: My Cats
             NavigationStack {
-                Text("Add New Cat")
-                    .font(AppTheme.Fonts.title)
-                    .foregroundColor(AppTheme.Colors.textPrimary)
-                    .navigationTitle("Add Cat")
+                MyCatsFactory.makeView()
             }
             .tabItem {
-                Label("Add Cat", systemImage: "plus.circle")
+                Label("My Cats", systemImage: "pawprint.fill")
             }
         }
         .tint(AppTheme.Colors.primary)
